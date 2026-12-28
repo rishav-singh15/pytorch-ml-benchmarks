@@ -1,0 +1,5 @@
+# Accuracy against the number of labelled images per class. The 75-image points are the main runs.
+experiment: learning_curve
+models: [resnet_scratch, simclr_finetune, effnet_frozen]
+images_per_class: [10, 25, 50]
+fast_dev: {images_per_class: [4]}

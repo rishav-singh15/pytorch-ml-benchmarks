@@ -1,0 +1,16 @@
+# How good are the SimCLR features by themselves? Backbone frozen, new linear head.
+experiment: simclr_linear
+epochs: 100
+batch_size: 32
+# Random crops make objects look larger than they do in a center crop, so features learned on
+# 128 px crops are read out at a somewhat higher resolution. 224 px would be too far from training.
+image_size: 160
+augment: true
+crop_scale: [0.5, 1.0]
+color_jitter: 0.2
+lr: 0.001
+weight_decay: 0.01
+schedule: cosine
+checkpoint_every: 50
+save_weights: false
+fast_dev: {epochs: 1, image_size: 64}

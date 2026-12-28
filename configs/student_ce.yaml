@@ -1,0 +1,18 @@
+# The student on its own: 225 labels, no teacher.
+experiment: student_ce
+epochs: 40
+steps_per_epoch: 100        # 4,000 optimizer steps for every student
+batch_size: 32              # labelled images per step
+unlabelled_batch: 0
+image_size: 160
+crop_scale: [0.35, 1.0]
+color_jitter: 0.3
+alpha: 0.0                  # no teacher term
+temperature: 4.0
+lr: 0.002
+weight_decay: 0.01
+warmup_epochs: 2
+schedule: cosine
+checkpoint_every: 5
+save_weights: true
+fast_dev: {epochs: 1, steps_per_epoch: 4, batch_size: 8, unlabelled_batch: 0, warmup_epochs: 0}

@@ -1,0 +1,9 @@
+# A linear layer on precomputed DINOv3 ConvNeXt-Tiny features, without augmentation.
+experiment: dinov3_linear
+epochs: 100
+batch_size: 32
+lr: 0.001
+weight_decay: 0.01
+schedule: constant
+save_weights: true          # a teacher candidate in notebook 09
+fast_dev: {epochs: 2}

@@ -1,0 +1,16 @@
+# The small ResNet from random initialization.
+experiment: resnet_scratch
+epochs: 100
+batch_size: 32
+image_size: 224
+augment: true
+crop_scale: [0.5, 1.0]
+color_jitter: 0.2
+lr: 0.001
+weight_decay: 0.01
+schedule: cosine
+validate_every: 1
+checkpoint_every: 25
+save_weights: true          # used by notebooks 06 and 09
+n_per_class: 75             # the learning curve in notebook 07 lowers this
+fast_dev: {epochs: 1, image_size: 64}

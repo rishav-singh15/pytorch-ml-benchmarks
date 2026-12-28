@@ -1,0 +1,9 @@
+# ONNX export, INT8 quantization and timing.
+experiment: export
+parity_images: 32
+parity_tolerance: 0.001
+calibration_images: 100     # taken from the training split
+max_int8_drop: 0.02         # validation accuracy; a larger drop triggers other INT8 variants
+warmup_runs: 30
+timed_runs: 300
+fast_dev: {calibration_images: 24, warmup_runs: 2, timed_runs: 10}

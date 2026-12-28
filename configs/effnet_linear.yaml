@@ -1,0 +1,9 @@
+# A linear layer on precomputed EfficientNet-B0 features, without augmentation.
+experiment: effnet_linear
+epochs: 100
+batch_size: 32
+lr: 0.001
+weight_decay: 0.01
+schedule: constant
+save_weights: false
+fast_dev: {epochs: 2}

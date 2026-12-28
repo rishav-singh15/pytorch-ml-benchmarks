@@ -1,9 +1,25 @@
-torch>=2.11.0
-torchvision>=0.20.0
-numpy>=1.26.0
-pandas>=2.2.0
-matplotlib>=3.8.0
-scikit-learn>=1.4.0
-tqdm>=4.66.0
-requests>=2.31.0
-Pillow>=10.0.0
+# For running everything on a local machine. On Colab the notebooks install what is missing and
+# leave the preinstalled torch and torchvision alone.
+torch>=2.5
+torchvision>=0.20
+numpy>=1.26
+matplotlib>=3.8
+pillow>=10.0
+pyyaml>=6.0
+timm>=1.0.20
+kornia>=0.8
+onnx>=1.17
+onnxscript>=0.5
+onnxruntime>=1.20
+
+# Notebooks 01-04 in notebooks/learning
+pandas>=2.2
+scikit-learn>=1.4
+tqdm>=4.66
+requests>=2.31
+
+# Demo and development
+gradio>=5.0
+jupyter>=1.0
+pytest>=8.0
+ruff>=0.8

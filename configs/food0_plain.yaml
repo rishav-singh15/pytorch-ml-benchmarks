@@ -1,0 +1,14 @@
+# Food0 without augmentation: the reference point for food0_aug.
+experiment: food0_plain
+epochs: 100
+batch_size: 32
+image_size: 224
+augment: false
+crop_scale: [0.5, 1.0]      # only used when augment is true
+color_jitter: 0.2           # only used when augment is true
+lr: 0.001
+weight_decay: 0.01
+schedule: constant
+checkpoint_every: 50        # a checkpoint of this model with its optimizer takes 400 MB
+save_weights: false         # no later notebook needs it
+fast_dev: {epochs: 1, image_size: 64}

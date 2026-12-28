@@ -1,0 +1,14 @@
+# Identical to food0_plain except for `augment`, so the difference is the effect of augmentation.
+experiment: food0_aug
+epochs: 100
+batch_size: 32
+image_size: 224
+augment: true
+crop_scale: [0.5, 1.0]
+color_jitter: 0.2
+lr: 0.001
+weight_decay: 0.01
+schedule: constant
+checkpoint_every: 50
+save_weights: false
+fast_dev: {epochs: 1, image_size: 64}

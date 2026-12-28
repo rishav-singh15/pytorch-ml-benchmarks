@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datasets and caches. The Colab cache sits next to the project folder, not inside it.
+data/
+.cache/
+foodbench-cache/
+*.zip
+*.tar
+*.tar.gz
+*.npy
+
+# Weights and exported models
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.onnx.data
+models/
+Models/
+
+# FAST_DEV_RUN output, never read by the report
+results/_smoke/
+
+# Fetched at run time by the learning notebooks
+helper_functions.py
+
+# Secrets
+.env
+*.env
+kaggle.json
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.log

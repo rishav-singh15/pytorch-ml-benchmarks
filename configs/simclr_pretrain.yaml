@@ -1,0 +1,18 @@
+# Contrastive pretraining of the scratch ResNet on the unlabelled pool.
+experiment: simclr_pretrain
+epochs: 100
+max_hours: 3                # epochs are cut to fit this budget, and the change is recorded
+batch_size: 256             # images, so 512 views; lower it if the GPU runs out of memory
+image_size: 128
+crop_scale: [0.2, 1.0]
+jitter_strength: 0.5
+blur_probability: 0.5
+temperature: 0.2
+lr: 0.001
+weight_decay: 0.0001
+warmup_epochs: 5
+schedule: cosine
+validate_every: 10          # the k-NN probe
+probe_size: 160             # see simclr_linear.yaml
+checkpoint_every: 5
+fast_dev: {epochs: 1, warmup_epochs: 0, batch_size: 16, image_size: 64, probe_size: 64}

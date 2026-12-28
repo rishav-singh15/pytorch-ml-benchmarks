@@ -1,0 +1,16 @@
+# EfficientNet-B0 pretrained on ImageNet. Only a new linear head is trained.
+experiment: effnet_frozen
+epochs: 20
+batch_size: 32
+image_size: 224
+augment: true
+crop_scale: [0.5, 1.0]
+color_jitter: 0.2
+lr: 0.001
+weight_decay: 0.01
+schedule: constant
+validate_every: 1
+checkpoint_every: 10
+save_weights: true          # used by notebooks 06 and 09
+n_per_class: 75
+fast_dev: {epochs: 1}
