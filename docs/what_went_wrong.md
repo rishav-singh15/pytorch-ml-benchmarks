@@ -19,7 +19,18 @@ The saved log had three warning signs:
 The second cause leaves no error message, so notebook 05 checks it. It repeats the old ResNet run, once with the optimizer on a stale copy and once attached to the right model, and puts the test losses next to the saved log:
 
 <!-- REPLAY:START -->
-Replay of the old ResNet cell: pending run.
+| Epoch counter | Saved log | Replay, optimizer on a stale copy | Replay, optimizer on this model |
+| ---: | ---: | ---: | ---: |
+| 0 | 1.123 | 1.121 | 1.006 |
+| 10 | 1.130 | 1.126 | 0.954 |
+| 20 | 1.153 | 1.153 | 0.937 |
+| 30 | 1.197 | 1.196 | 1.290 |
+| 40 | 1.246 | 1.239 | 2.855 |
+| 50 | 1.281 | 1.288 | 1.328 |
+| 60 | 1.310 | 1.307 | 1.133 |
+| 70 | 1.331 | 1.325 | 1.133 |
+| 80 | 1.346 | 1.333 | 1.509 |
+| 90 | 1.369 | 1.356 | 2.776 |
 <!-- REPLAY:END -->
 
 Some smaller faults: a learning-rate scheduler that was never stepped, no ImageNet normalization for EfficientNet, BatchNorm statistics that kept moving in its "frozen" backbone, and no validation split.
@@ -33,15 +44,15 @@ Every model now goes through one training loop, `fit` in [`engine.py`](../src/fo
 <!-- BEFORE_AFTER:START -->
 | First version | Reported accuracy | Counted per image | Epochs claimed | Epochs run | Weights updated | Corrected run |
 | :--- | ---: | ---: | ---: | ---: | :--- | ---: |
-| Food0, no augmentation | 20.8% | 20/75 = 26.7% | 1,000 | 10 | no | pending run |
-| Food0, augmentation, Adam | 19.8% | 19/75 = 25.3% | 1,000 | 10 | no | pending run |
-| Food0, augmentation, AdamW | 28.1% | 27/75 = 36.0% | 1,000 | 10 | no | pending run |
-| Scratch ResNet | 25.0% | 24/75 = 32.0% | 100 | 10 | no | pending run |
-| EfficientNet-B0, frozen | 90.8% | 70/75 = 93.3% | 10 | 10 | yes | pending run |
+| Food0, no augmentation | 20.8% | 20/75 = 26.7% | 1,000 | 10 | no | 57.9% ± 2.1 |
+| Food0, augmentation, Adam | 19.8% | 19/75 = 25.3% | 1,000 | 10 | no | 66.7% ± 1.1 |
+| Food0, augmentation, AdamW | 28.1% | 27/75 = 36.0% | 1,000 | 10 | no | 66.7% ± 1.1 |
+| Scratch ResNet | 25.0% | 24/75 = 32.0% | 100 | 10 | no | 71.7% ± 0.9 |
+| EfficientNet-B0, frozen | 90.8% | 70/75 = 93.3% | 10 | 10 | yes | 95.7% ± 0.2 |
 <!-- BEFORE_AFTER:END -->
 
 "Counted per image" follows from the printed figures: for each of them, only one number of correct photos is possible. The corrected runs use other photos and a larger test set, so the two versions share architectures but not data.
 
 ## What this means for the old conclusion
 
-It may still turn out to be right. Notebook 07 tests it directly by changing the number of labels. It just was not something the first version had shown.
+The first version blamed the lack of data. Notebook 07 has now tested that by changing the number of labels. Going from 10 to 75 labels per class gives the ResNet 13.4 points, and pretraining on unlabelled photos adds another 16.7. So data does limit these networks. It was not the reason for scores of 20% to 28%: with 75 labels per class, corrected training reaches 58% to 72%.
