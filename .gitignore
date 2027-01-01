@@ -27,6 +27,7 @@ foodbench-cache/
 *.ckpt
 *.safetensors
 *.onnx
+!demo/student.onnx
 *.onnx.data
 models/
 Models/

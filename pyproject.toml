@@ -27,7 +27,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.8"]
-demo = ["gradio>=5.0"]
+demo = ["streamlit>=1.40"]
 
 [project.urls]
 Repository = "https://github.com/rishav-singh15/pytorch-ml-benchmarks"

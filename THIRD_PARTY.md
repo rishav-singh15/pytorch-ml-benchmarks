@@ -19,11 +19,11 @@ Figures in `assets/` can contain a few Food-101 photos at reduced size, for illu
 | EfficientNet-B0, ImageNet-1k | [torchvision](https://github.com/pytorch/vision), ported from `timm` | torchvision's code is BSD-3-Clause. Its authors point out that pretrained models can carry terms of their own from the training data. |
 | DINOv3 ConvNeXt-Tiny (`convnext_tiny.dinov3_lvd1689m`) | Meta AI, through [`timm`](https://huggingface.co/timm/convnext_tiny.dinov3_lvd1689m) | [DINOv3 License](https://ai.meta.com/resources/models-and-libraries/dinov3-license/), Meta's own license |
 
-**Built with DINOv3.** The license allows use, modification and redistribution. Anyone who passes on the model or a derivative work has to do so under the same license and include a copy of it. The student network in notebook 09 may have learned from DINOv3's predictions. Read the redistribution terms before publishing its weights.
+**Built with DINOv3.** The license allows use, modification and redistribution. Anyone who passes on the model or a derivative work has to do so under the same license and include a copy of it. The student network in `demo/student.onnx` learned from DINOv3's predictions, so a copy of the license is in [demo/DINOV3_LICENSE.md](demo/DINOV3_LICENSE.md).
 
 ## Software
 
-PyTorch and torchvision (BSD-3-Clause), `timm`, Kornia, ONNX and Gradio (Apache-2.0), ONNX Runtime and ONNX Script (MIT). They are installed as dependencies and not copied into this repository.
+PyTorch and torchvision (BSD-3-Clause), `timm`, Kornia, ONNX and Streamlit (Apache-2.0), ONNX Runtime and ONNX Script (MIT). They are installed as dependencies and not copied into this repository.
 
 ## Course material
 

@@ -46,7 +46,7 @@ Timed in ONNX Runtime on Intel(R) Xeon(R) CPU @ 2.00GHz (without VNNI), one thre
 2. **Unlabelled photos close most of that gap.** SimCLR pretraining lifts the same ResNet from 71.7% to 88.4% ([learning curve](assets/learning_curve.png)).
 3. **A tiny student keeps most of the accuracy.** The exported 1.14 MB student is 98x smaller and 55x faster on a CPU than its DINOv3 teacher, for 6 points of accuracy. INT8 made it 3.4x smaller again, but not faster on this CPU.
 
-**Demo:** not hosted yet. [demo/](demo/) has the Gradio app and the steps for Hugging Face Spaces.
+**Demo:** not hosted yet. [demo/](demo/) has the Streamlit app.
 
 ## The question
 

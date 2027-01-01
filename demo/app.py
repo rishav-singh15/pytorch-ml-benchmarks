@@ -62,18 +62,30 @@ def make_classifier(model: Path = MODEL):
     return classify
 
 
-def build_app():
-    import gradio as gr
+def main() -> None:
+    import streamlit as st
 
-    return gr.Interface(
-        fn=make_classifier(),
-        inputs=gr.Image(type="pil", label="Photo"),
-        outputs=[gr.Label(label="Prediction"), gr.Textbox(label="Time in the network")],
-        title="Pizza, steak or sushi?",
-        description=DESCRIPTION,
-        flagging_mode="never",
+    st.set_page_config(page_title="Pizza, steak or sushi?", page_icon="🍕")
+    st.title("Pizza, steak or sushi?")
+    st.write(DESCRIPTION)
+
+    classify = st.cache_resource(make_classifier)()
+    upload = st.file_uploader("Photo", type=["jpg", "jpeg", "png", "webp"])
+    if upload is not None:
+        photo = Image.open(upload)
+        probabilities, elapsed = classify(photo)
+        left, right = st.columns(2)
+        left.image(ImageOps.exif_transpose(photo))
+        best = max(probabilities, key=probabilities.get)
+        right.subheader(f"{best.capitalize()}, {probabilities[best]:.0%}")
+        for name, probability in sorted(probabilities.items(), key=lambda item: -item[1]):
+            right.progress(probability, text=f"{name} {probability:.1%}")
+        right.caption(f"Time in the network: {elapsed}")
+    st.caption(
+        "Built with DINOv3: the network learned from its predictions. "
+        "[Code and results](https://github.com/rishav-singh15/pytorch-ml-benchmarks)"
     )
 
 
 if __name__ == "__main__":
-    build_app().launch()
+    main()
